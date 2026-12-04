@@ -30,4 +30,10 @@ Design notes:
   replica of the house baseline (checkers-lite: man 100, king 300, a small
   advancement bonus, no quiescence).
 
+Files:
+
+- main.py: the engine (packed form; the only file the entry runs).
+- .makefun/owner.json: the make.fun claim file naming the entrant wallet.
+- LICENSE: MIT.
+
 License: MIT (see LICENSE).
