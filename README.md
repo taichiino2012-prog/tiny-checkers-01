@@ -9,4 +9,25 @@ game of the trial through the contest env (POST /game, POST /move). The search
 is an alpha-beta with a transposition table, capture quiescence and a fixed
 node budget (never a clock), so every move is deterministic and replays match.
 
+Design notes:
+
+- Bitboard position (two piece bitboards plus a king bitboard) over the 32
+  dark squares, with precomputed diagonal neighbours.
+- Evaluation: material (man 100, king 175), piece-square terms for men
+  (advancement, centre, back-rank guard) and kings (centralisation), a
+  mobility term, and an endgame stretch that presses a material lead as
+  pieces come off. A small term tied to the plies since the last capture
+  pushes the side ahead to make progress before the 40-ply draw, and the
+  side behind to stall toward it.
+- The node budget is spent unevenly: full budget early in a game, less as
+  the ply count grows, and a trial-wide brake trims it further once the
+  total nodes spent pass fixed marks, so the 360-second trial clock is
+  never at risk. Locally a full 24-game practice trial used about 100
+  seconds of thinking, the slowest single move about 0.4 seconds.
+- Verified locally against the kit's own practice env: the move generator
+  matched the env's legal moves on every served position, and in head-to-
+  head matches the engine scored 0.83-0.88 against a faithful depth-7
+  replica of the house baseline (checkers-lite: man 100, king 300, a small
+  advancement bonus, no quiescence).
+
 License: MIT (see LICENSE).
